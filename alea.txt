@@ -1,0 +1,19 @@
+==>cote etudiant
+notion de rattrapage 
+   ->payement recu 
+   ->faire la rattrapage
+
+==>cote admin 
+    ->verifier la facture de payement 
+    ->mise a jour note 
+
+    create table payement(
+        id_payment serial primary key ,
+        id_matiere int references matiere(id_matiere),
+        id_etudiant varchar(50) references etudiant(id_etudiant),
+        montant int
+    );
+
+
+    mana
+

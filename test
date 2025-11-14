@@ -1,0 +1,88 @@
+foreach($tab as $key=>$table){
+for($i = 8; $i < (count($table["horaire"]) + 8); $i++){ if($table["horaire"][$i]["s"]==1 ||
+    $table["horaire"][$i]["s"]==5){ $tab[$key]["horaire"][$i]["color"]="#dde7e5" ;
+    $tab[$key]["horaire"][$i]["border"]="#454046" ; $tab[$key]["horaire"][$i]["text"]="" ; }
+    elseif($table["horaire"][$i]["s"]==2){ if($id_client->id_client == $table["horaire"][$i]["id_client"] &&
+    $id_client->id_client != $table["horaire"][$i]["autr_client"]){
+    $tab[$key]["horaire"][$i]["color"] = "#8c2fbf";
+    $tab[$key]["horaire"][$i]["border"]="#454046";
+    $tab[$key]["horaire"][$i]["text"]="X";
+    }
+    else{
+    $tab[$key]["horaire"][$i]["color"] = "#8c2fbf";
+    $tab[$key]["horaire"][$i]["border"]="#454046";
+    $tab[$key]["horaire"][$i]["text"]="";
+    }
+    if($id_client->id_client != $table["horaire"][$i]["id_client"] && $id_client->id_client ==
+    $table["horaire"][$i]["autr_client"]){
+    $tab[$key]["horaire"][$i]["color"] = "#8c2fbf";
+    $tab[$key]["horaire"][$i]["border"]="#454046";
+    $tab[$key]["horaire"][$i]["text"]="X";
+    }
+
+    }
+    elseif($table["horaire"][$i]["s"] == 4){
+    if($id_client->id_client == $table["horaire"][$i]["id_client"] && $id_client->id_client !=
+    $table["horaire"][$i]["autr_client"]){
+    $tab[$key]["horaire"][$i]["color"] = "#b84d4d";
+    $tab[$key]["horaire"][$i]["border"]="#454046";
+    $tab[$key]["horaire"][$i]["text"]="X";
+    }
+    else{
+    $tab[$key]["horaire"][$i]["color"] = "#b84d4d";
+    $tab[$key]["horaire"][$i]["border"]="#454046";
+    $tab[$key]["horaire"][$i]["text"]="";
+
+    }
+    if($id_client->id_client != $table["horaire"][$i]["id_client"] && $id_client->id_client ==
+    $table["horaire"][$i]["autr_client"]){
+    $tab[$key]["horaire"][$i]["color"] = "#b84d4d";
+    $tab[$key]["horaire"][$i]["border"]="#454046";
+    $tab[$key]["horaire"][$i]["text"]="X";
+    }
+    else{
+    $tab[$key]["horaire"][$i]["color"] = "#b84d4d";
+    $tab[$key]["horaire"][$i]["border"]="#454046";
+    $tab[$key]["horaire"][$i]["text"]="";
+    }
+
+    }
+    }
+    }
+
+
+    @foreach($reserve as $res)
+    <tr>
+        <td>{{ $res['espace'] }}</td>
+        @foreach($res['horaire'] as $horaire)
+        <td
+            style="border: 2px solid {{ $horaire['border'] ?? '#000' }}; background-color: {{ $horaire['color'] ?? '#fff' }}">
+            @dd($horaire['border'] );
+            @if(isset($horaire['text']) && $horaire['text'] != "")
+            {{ $horaire['text'] }}
+            @endif
+        </td>
+        @endforeach
+        <td>
+            <a href="{{ route('seReserver', ['id_espace' => $res['id_espace'], 'date' => $date]) }}">
+                <button id="showToastPlacement" class="btn btn-primary d-block">Réserver</button>
+            </a>
+        </td>
+    </tr>
+    @endforeach
+
+
+
+    public function retard(){
+    $frais= 2000;
+    $total=0;
+    $rese = [];
+    $reservation= DB::select('select*from v_mes_reservation');
+    foreach($reservation as $res){
+    if($res->statut == 'a payer'){
+    $datetime_reservation = Carbon::createFromFormat('Y-m-d H:i:s', "{$res->date_reservation}
+    {$res->heure_debut}:00:00");
+    $now = Carbon::now();
+    $difference_heures = $now->diffInHours($datetime_reservation, false);
+    $heure_integer = (int) $difference_heures;
+    if($heure_integer < 0 ){ $rese[]=$total+($frais * -($heure_integer)) ; } } } dd($rese); }
